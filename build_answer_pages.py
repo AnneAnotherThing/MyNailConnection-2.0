@@ -1,4 +1,5 @@
-# Build the four MNC answer pages (2026-11-24, locked by Anne 2026-11-24 8:21 PM).
+# Build the MNC answer pages (first four locked 2026-11-24 8:21 PM; booking and
+# fill-a-cancellation locked 2026-11-27 by Anne, "Lock it").
 #
 # Each page answers one question people ask Google and the chat assistants,
 # short answer first, then detail, then an FAQ with FAQPage schema.
@@ -179,7 +180,6 @@ PAGES = [
   },
   {
     "slug": "fill-a-cancellation",
-    "draft": True,
     "title": "How to fill a last-minute cancellation",
     "meta": "A client canceled and your chair is empty today. Fill it fast with Available now on My Nail Connection, free, with no commission.",
     "eyebrow": "For nail techs",
@@ -201,7 +201,6 @@ PAGES = [
   },
   {
     "slug": "booking",
-    "draft": True,
     "title": "Simple booking for nail techs, built in",
     "meta": "Simple booking: everything you need, nothing you don't. Clients book your open times from your profile. No commission, no per-booking fee.",
     "eyebrow": "For nail techs",

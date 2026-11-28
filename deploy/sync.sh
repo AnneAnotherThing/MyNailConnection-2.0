@@ -403,6 +403,8 @@ copy_if_exists get-nail-clients.html "$GH/get-nail-clients.html"
 copy_if_exists vagaro-styleseat-glossgenius.html "$GH/vagaro-styleseat-glossgenius.html"
 copy_if_exists best-apps-to-find-a-nail-tech.html "$GH/best-apps-to-find-a-nail-tech.html"
 copy_if_exists salon-suite-nail-techs.html "$GH/salon-suite-nail-techs.html"
+copy_if_exists fill-a-cancellation.html "$GH/fill-a-cancellation.html"
+copy_if_exists booking.html "$GH/booking.html"
 # Tech profile pages + /techs/ index (locked 2026-11-24). Rebuild first: python build_tech_pages.py --publish
 sync_dir techs "$GH/techs"
 copy_if_exists social-kit.html "$GH/social-kit.html"

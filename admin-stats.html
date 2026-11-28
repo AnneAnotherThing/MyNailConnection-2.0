@@ -1885,7 +1885,7 @@
     { date: '2026-11-16', days: 28, impressions: 878, clicks: 9, position: 8.2, note: 'before the SEO work' }
   ];
   const SEO = {};
-  const ANSWER_LABELS = { 'answer:find-a-nail-tech-phoenix': 'Find a nail tech in Phoenix', 'answer:nails-today': 'Nails today', 'answer:get-nail-clients': 'How techs get clients', 'answer:vagaro-styleseat-glossgenius': 'Vagaro, StyleSeat, GlossGenius', 'answer:best-apps-to-find-a-nail-tech': 'Best app to find a nail tech', 'answer:salon-suite-nail-techs': 'Salon suite techs', 'tech-page': 'Tech pages', techs: 'Tech gallery' };
+  const ANSWER_LABELS = { 'answer:find-a-nail-tech-phoenix': 'Find a nail tech in Phoenix', 'answer:nails-today': 'Nails today', 'answer:get-nail-clients': 'How techs get clients', 'answer:vagaro-styleseat-glossgenius': 'Vagaro, StyleSeat, GlossGenius', 'answer:best-apps-to-find-a-nail-tech': 'Best app to find a nail tech', 'answer:salon-suite-nail-techs': 'Salon suite techs', 'answer:fill-a-cancellation': 'Fill a cancellation', 'answer:booking': 'Simple booking', 'tech-page': 'Tech pages', techs: 'Tech gallery' };
   Object.assign(PAGES, ANSWER_LABELS);
   async function renderSeo() {
     if (!SEO.now) {
@@ -1894,7 +1894,7 @@
         const locs = xml.match(/<loc>[^<]+<\/loc>/g) || [];
         if (locs.length) SEO.now = { total: locs.length,
           tech: locs.filter(function (l) { return /\/techs\/[^<]+\.html/.test(l); }).length,
-          answer: locs.filter(function (l) { return /(find-a-nail-tech-phoenix|nails-today|get-nail-clients|vagaro-styleseat-glossgenius|best-apps-to-find-a-nail-tech|salon-suite-nail-techs)\.html/.test(l); }).length };
+          answer: locs.filter(function (l) { return /(find-a-nail-tech-phoenix|nails-today|get-nail-clients|vagaro-styleseat-glossgenius|best-apps-to-find-a-nail-tech|salon-suite-nail-techs|fill-a-cancellation|booking)\.html/.test(l); }).length };
       } catch (e) { /* stays empty; the rows show a dash */ }
     }
     const n = SEO.now;
