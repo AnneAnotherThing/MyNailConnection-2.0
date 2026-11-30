@@ -28,7 +28,7 @@ and some assets but are not the same thing. Do not mix them up.
   app at `https://mynailconnection.com/app/`, reset-password at
   `https://mynailconnection.com/app/reset-password.html`.
 - Deploy is driven by `.github/workflows/deploy.yml`, which publishes
-  the contents of `deploy/ghpages/` to Pages on every push to `main`.
+  the contents of `deploy/ghpages/` to Pages on every push to `v3` (the live branch; `main` is a stale preview branch).
 - **Pages source MUST be set to "GitHub Actions"** (not "Deploy from a
   branch") in the repo Settings → Pages. If someone sets it back to
   "branch / main", Pages will serve the raw repo root, which is the
