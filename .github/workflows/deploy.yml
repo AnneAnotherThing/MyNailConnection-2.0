@@ -89,7 +89,10 @@ jobs:
       # it is switched off. A Cloudflare failure never blocks the GitHub Pages deploy.
       - name: Deploy to Cloudflare Workers
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
-        run: npx --yes wrangler@4 deploy
+        run: |
+          bash deploy/split-large.sh
+          trap 'bash deploy/split-large.sh clean' EXIT
+          npx --yes wrangler@4 deploy
         continue-on-error: true
 
       - name: Upload site artifact (deploy/ghpages/)

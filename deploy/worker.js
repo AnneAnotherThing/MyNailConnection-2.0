@@ -9,7 +9,7 @@
 // - Copies on workers.dev are marked noindex so search never lists them.
 // Security headers come from _headers.
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.hostname === 'www.mynailconnection.com') {
       url.hostname = 'mynailconnection.com';
@@ -26,6 +26,28 @@ export default {
       else {
         const dir = await env.ASSETS.fetch(new Request(new URL(asset.pathname + '/index.html', url), request));
         if (dir.ok) { url.pathname += '/'; return Response.redirect(url.toString(), 301); }
+      }
+    }
+    // Zips over Cloudflare's 25 MiB limit are uploaded in parts (deploy/split-large.sh); join them here.
+    if (res.status === 404 && asset.pathname.endsWith('.zip')) {
+      const part = n => env.ASSETS.fetch(new Request(new URL(asset.pathname + '.part-a' + n, url)));
+      const first = await part('a');
+      if (first.ok) {
+        const { readable, writable } = new TransformStream();
+        if (request.method !== 'HEAD') {
+          ctx.waitUntil((async () => {
+            try {
+              for (let next = first, i = 0; next.ok; next = await part('abcdefghij'[++i])) {
+                await next.body.pipeTo(writable, { preventClose: true });
+              }
+              await writable.close();
+            } catch (e) { await writable.abort(e).catch(() => {}); }
+          })());
+        }
+        const headers = new Headers(first.headers);
+        for (const h of ['ETag', 'Content-Length', 'Accept-Ranges', 'CF-Cache-Status']) headers.delete(h);
+        headers.set('Content-Type', 'application/zip');
+        res = new Response(request.method === 'HEAD' ? null : readable, { status: 200, headers });
       }
     }
     if (res.status === 404) {
