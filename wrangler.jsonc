@@ -1,0 +1,18 @@
+// mynailconnection.com on Cloudflare Workers static assets (2026-12-01).
+// The GitHub Action builds deploy/ghpages/ and runs `wrangler deploy`.
+// html_handling "none" keeps every URL exactly as it was on GitHub Pages (/booking.html stays /booking.html).
+// The custom domains are added at cutover, after the zone is on Cloudflare.
+{
+  "name": "mynailconnection",
+  "account_id": "113ecf27f1e166011a5778a411eefb27",
+  "main": "deploy/worker.js",
+  "compatibility_date": "2026-11-27",
+  "workers_dev": true,
+  "assets": {
+    "directory": "deploy/ghpages",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}

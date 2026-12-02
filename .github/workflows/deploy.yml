@@ -62,6 +62,9 @@ jobs:
   # second job only starts once the upload is finished and listed.
   build:
     runs-on: ubuntu-latest
+    env:
+      # Cloudflare Workers deploy (2026-12-01). Skipped until the secret exists.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -79,6 +82,14 @@ jobs:
           cp sitemap.xml deploy/ghpages/sitemap.xml
           rm -rf deploy/ghpages/techs
           mv deploy/ghpages/techs.new deploy/ghpages/techs
+        continue-on-error: true
+
+      # Same bundle to Cloudflare Workers (wrangler.jsonc): mynailconnection.com moves here at
+      # cutover for its security headers. GitHub Pages keeps deploying as the rollback until
+      # it is switched off. A Cloudflare failure never blocks the GitHub Pages deploy.
+      - name: Deploy to Cloudflare Workers
+        if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
+        run: npx --yes wrangler@4 deploy
         continue-on-error: true
 
       - name: Upload site artifact (deploy/ghpages/)

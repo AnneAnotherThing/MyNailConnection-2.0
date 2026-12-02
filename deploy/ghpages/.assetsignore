@@ -1,0 +1,4 @@
+# Cloudflare refuses files over 25 MiB; these two kit zips stay on GitHub Pages until they are split.
+campaign-assets/mnc-september-2026-kit.zip
+campaign-assets/mnc-tech-campaign-kit.zip
+CNAME

@@ -380,6 +380,10 @@ copy_if_exists manifest.json           "$GH/manifest.json"
 copy_if_exists sw.js                   "$GH/sw.js"
 copy_if_exists sitemap.xml             "$GH/sitemap.xml"
 copy_if_exists robots.txt              "$GH/robots.txt"
+# Cloudflare Workers (2026-12-01): security headers and the list of files too big to upload.
+copy_if_exists _headers                "$GH/_headers"
+copy_if_exists .assetsignore.ghpages   "$GH/.assetsignore"
+mkdir -p "$GH/well-known" && cp -f .well-known/* "$GH/well-known/" 2>/dev/null || true   # app-link files, served at /.well-known/ by deploy/worker.js
 copy_if_exists llms.txt                "$GH/llms.txt"
 copy_if_exists ga4.js                  "$GH/ga4.js"   # shared GA4 loader, live domain only (2026-11-24)
 copy_if_exists visit.js                "$GH/visit.js" # visit counter for answer and tech pages (2026-11-24)
