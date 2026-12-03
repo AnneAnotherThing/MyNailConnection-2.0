@@ -62,6 +62,8 @@ jobs:
   # second job only starts once the upload is finished and listed.
   build:
     runs-on: ubuntu-latest
+    outputs:
+      cloudflare: ${{ steps.cloudflare.outcome }}
     env:
       # Cloudflare Workers deploy (2026-12-01). Skipped until the secret exists.
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -88,6 +90,7 @@ jobs:
       # cutover for its security headers. GitHub Pages keeps deploying as the rollback until
       # it is switched off. A Cloudflare failure never blocks the GitHub Pages deploy.
       - name: Deploy to Cloudflare Workers
+        id: cloudflare
         if: ${{ env.CLOUDFLARE_API_TOKEN != '' }}
         run: |
           bash deploy/split-large.sh
@@ -110,3 +113,12 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
+
+  # Turns the run red when Cloudflare (the live host after cutover) did not deploy,
+  # without holding up the GitHub Pages rollback copy.
+  cloudflare-check:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Cloudflare deploy succeeded
+        run: test "${{ needs.build.outputs.cloudflare }}" = "success"
