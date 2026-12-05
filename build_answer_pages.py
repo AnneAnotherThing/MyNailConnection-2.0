@@ -320,7 +320,7 @@ def build(p):
 </div>
 <div class="cta">
 <p>Get My Nail Connection, free on iPhone and Android.</p>
-<a href="{APP_STORE}">App Store</a><a href="{PLAY}">Google Play</a><a href="/app/">Open on the web</a>
+<a href="{APP_STORE}">App Store</a><a href="{PLAY}">Google Play</a>
 </div>
 <div class="more"><b>More answers</b>
 <ul>
