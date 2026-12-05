@@ -129,7 +129,7 @@ validate_js() {
 }
 
 # Validate every critical HTML source before any cache bump or copy
-for f in index.html marketing-v3.html reset-password.html tech-guide-v3.html \
+for f in index.html marketing-v3.html tech-guide-v3.html \
          privacy.html terms.html 404.html whats-new.html leslie.html; do
   validate_html "$f"
   validate_js "$f"
@@ -192,7 +192,7 @@ sync_dir() {
 # stay no-op until the user edits HTML again.
 if [ -f sw.js ]; then
   needs_bump=0
-  for f in index.html marketing-v3.html reset-password.html tech-guide-v3.html admin-stats.html manifest.json; do
+  for f in index.html marketing-v3.html tech-guide-v3.html admin-stats.html manifest.json; do
     if [ -f "$f" ] && [ "$f" -nt sw.js ]; then needs_bump=1; break; fi
   done
   if [ "$needs_bump" = "1" ]; then
@@ -230,7 +230,7 @@ if [ ! -f .last-build-bump ]; then
   echo "  build-bump: marker initialized (no bump on first run)"
 else
   needs_build_bump=0
-  for f in index.html marketing-v3.html reset-password.html tech-guide-v3.html \
+  for f in index.html marketing-v3.html tech-guide-v3.html \
            capacitor.config.json android/app/src/main/AndroidManifest.xml; do
     if [ -f "$f" ] && [ "$f" -nt .last-build-bump ]; then
       needs_build_bump=1
@@ -435,7 +435,6 @@ sync_dir .well-known "$GH/.well-known"
 
 # App under /app/
 copy_if_exists index.html              "$GH/app/index.html"
-copy_if_exists reset-password.html     "$GH/app/reset-password.html"
 copy_if_exists privacy.html            "$GH/app/privacy.html"
 copy_if_exists terms.html              "$GH/app/terms.html"
 copy_if_exists mncLogo-transparent.png "$GH/app/mncLogo-transparent.png"
