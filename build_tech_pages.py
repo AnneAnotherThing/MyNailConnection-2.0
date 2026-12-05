@@ -191,7 +191,7 @@ def live_check(tech_id=None):
 def cta(tech_id):
     return f"""<div class="cta">
 <p>See her full gallery and book, call or text her in the free My Nail Connection app.</p>
-<a href="/app/?tech={esc(tech_id)}&amp;src=techpage">See her in the app</a><a href="{APP_STORE}">App Store</a><a href="{PLAY}">Google Play</a>
+<a href="{APP_STORE}">App Store</a><a href="{PLAY}">Google Play</a>
 </div>"""
 
 def tech_page(t, slug):
@@ -309,7 +309,7 @@ def index_page(entries):
 <main class="wide">
 {chr(10).join(blocks)}
 <p class="none" id="f-none" hidden>No techs match those filters yet. <button type="button" class="clear" onclick="document.getElementById('f-clear').click()">Clear filters</button></p>
-{cta("").replace('/app/?tech=&amp;src=techpage', '/app/?src=techindex').replace("See her full gallery and book, call or text her", "Browse every tech, filter by style and distance, and book, call or text")}
+{cta("").replace("See her full gallery and book, call or text her", "Browse every tech, filter by style and distance, and book, call or text")}
 </main>
 <script>
 (function () {{
